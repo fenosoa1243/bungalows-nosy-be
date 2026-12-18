@@ -21,8 +21,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Analyse du sujet et de l'architecture du TP, explication des sections 1 à 7 et de la répartition de `NOTES.md` | Gardée |   | Relecture du sujet `tp-etudiant.md` |   |
 | 2 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Rédaction d'un prompt détaillé pour générer le code du niveau 1 | Gardée |   | Relecture du prompt par rapport aux exigences R1 à R4 |   |
 | 3 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 1 (tableau de chevauchement, questions 1 et 2, cas limites) | Modifiée |   | Tableau du sujet : 4 cas sur 4 |   |
-| 4 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Rédaction d'un prompt unique pour le niveau 2, découpé en 12 commits avec résumé et description de chaque commit | Gardée |   | Relecture du prompt par rapport aux exigences R5 à R12 et aux jeux d'essai A à H |   |
-| 5 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 2 (classes, cas limites, questions 3 et 4) | Modifiée |   |   |   |
+| 4 | 14h | Claude (Anthropic), Claude Sonnet 5.5 | Rédaction d'un prompt unique pour le niveau 2, découpé en 12 commits avec résumé et description de chaque commit | Gardée |   | Relecture du prompt par rapport aux exigences R5 à R12 et aux jeux d'essai A à H |   |
+| 5 | 14h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 2 (classes, cas limites, questions 3 et 4) | Modifiée |   |   |   |
 | 6 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)

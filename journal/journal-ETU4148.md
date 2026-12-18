@@ -22,13 +22,13 @@ Personne B. Niveau 1 : disponibilité (R2) et assemblage de la route `POST /devi
 | 1 | 18/12 13h | 1 | Création de la classe `Disponibilite` : une requête SQL de comptage des conflits sur `reservation` (statut `CONFIRMEE`), paramètres liés, paramètre optionnel « réservation à ignorer » (R2) |  8bb9bac | Ylang 14 → 16 janv : occupé ; 13 → 15 : occupé ; 12 → 16 : occupé ; 16 → 18 : accepté | |
 | 2 | 18/12 13h | 1 | Prise en compte des fermetures de la table `fermeture` avec les mêmes bornes (début inclus, fin exclue) | 8bb9bac  | Vanille 2 → 4 mars : occupé ; 27 fév → 1er mars : accepté ; 8 → 10 mars : accepté | |
 | 3 | 18/12 13h | 1 | Route `POST /devis` : appel du validateur puis de la disponibilité, affichage des refus ou « demande acceptable » | 8bb9bac  | Test navigateur et `curl` ; `php tests/niveau1.php` | |
-| 4 | 18/12 13h | 2 | Création de la classe `Remises` : remise de longue durée, 10 % dès 7 nuits et 15 % dès 14 nuits, montant arrondi en entiers (R8) |   | 6 nuits → 0 ; 7 et 13 nuits → 10 % ; 14 nuits → 15 % ; 1 332 000 à 10 % = 133 200 ; 3 700 000 à 15 % = 555 000 | |
-| 5 | 18/12 13h | 2 | Remise de fidélité : comptage des séjours terminés par une requête SQL et pourcentage 5 % ou 8 %, nul en haute saison (R9) |   | Rakoto 2 séjours → 5 % ; Faly 5 séjours → 8 % ; courriel en majuscules avec espaces ; client inconnu → 0 ; séjour annulé non compté | |
-| 6 | 18/12 13h | 2 | Non-cumul des remises : on retient la plus forte, la longue durée à égalité (R10) |   | Exemples B/C (10 % contre 8 %), D (8 %), D2 (5 %), E (aucune), F (15 %) | |
-| 7 | 18/12 13h | 2 | Création de la classe `Taxe` : 2 000 Ar par adulte et par nuit, plafonnée à 7 nuits (R11) |   | 2 adultes 3 nuits → 12 000 ; 7 nuits → 28 000 ; 14 nuits → 28 000 ; 3 adultes 5 nuits → 30 000 | |
-| 8 | 18/12 13h | 2 | Création de la classe `Acompte` : 30 % du net arrondi au millier supérieur, plafonné au net, net entier si l'arrivée est dans moins de 7 jours (R12) |   | Exemples A à H ; arrivée dans exactement 7 jours et dans 6 jours ; exemple G (net entier) | |
-| 9 | 18/12 13h | 2 | Jeux d'essai complets du niveau 2 dans `tests/niveau2.php` (devis A à H, séjour minimal, cas limites) |   | `php tests/niveau2.php` : tous les tests passent | |
-| 10 | 18/12 13h | 2 | Mise à jour de `NOTES.md` et des journaux pour le niveau 2 (classes, cas limites, questions 3 et 4) |   | Relecture des réponses par rapport aux exemples C, E et F | |
+| 4 | 18/12 13h56 | 2 | Création de la classe `Remises` : remise de longue durée, 10 % dès 7 nuits et 15 % dès 14 nuits, montant arrondi en entiers (R8) |  4282bd7 | 6 nuits → 0 ; 7 et 13 nuits → 10 % ; 14 nuits → 15 % ; 1 332 000 à 10 % = 133 200 ; 3 700 000 à 15 % = 555 000 | |
+| 5 | 18/12 13h56 | 2 | Remise de fidélité : comptage des séjours terminés par une requête SQL et pourcentage 5 % ou 8 %, nul en haute saison (R9) | 4282bd7  | Rakoto 2 séjours → 5 % ; Faly 5 séjours → 8 % ; courriel en majuscules avec espaces ; client inconnu → 0 ; séjour annulé non compté | |
+| 6 | 18/12 13h56 | 2 | Non-cumul des remises : on retient la plus forte, la longue durée à égalité (R10) |  4282bd7 | Exemples B/C (10 % contre 8 %), D (8 %), D2 (5 %), E (aucune), F (15 %) | |
+| 7 | 18/12 14h | 2 | Création de la classe `Taxe` : 2 000 Ar par adulte et par nuit, plafonnée à 7 nuits (R11) |  cae6344 | 2 adultes 3 nuits → 12 000 ; 7 nuits → 28 000 ; 14 nuits → 28 000 ; 3 adultes 5 nuits → 30 000 | |
+| 8 | 18/12 14h05 | 2 | Création de la classe `Acompte` : 30 % du net arrondi au millier supérieur, plafonné au net, net entier si l'arrivée est dans moins de 7 jours (R12) |  6535aeb | Exemples A à H ; arrivée dans exactement 7 jours et dans 6 jours ; exemple G (net entier) | |
+| 9 | 18/12 14h26 | 2 | Jeux d'essai complets du niveau 2 dans `tests/niveau2.php` (devis A à H, séjour minimal, cas limites) | e4bf923  | `php tests/niveau2.php` : tous les tests passent | |
+| 10 | 18/12 14h26 | 2 | Mise à jour de `NOTES.md` et des journaux pour le niveau 2 (classes, cas limites, questions 3 et 4) | e4bf923  | Relecture des réponses par rapport aux exemples C, E et F | |
 | 11 | | | | | | |
 
 ## Relectures croisées
@@ -46,5 +46,5 @@ Personne B. Niveau 1 : disponibilité (R2) et assemblage de la route `POST /devi
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | 7b8e478  |
-| 2 | `niveau-2` |   |
+| 2 | `niveau-2` | 6535aeb  |
 | 3 | `niveau-3` | |
