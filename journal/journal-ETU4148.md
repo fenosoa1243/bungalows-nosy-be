@@ -19,9 +19,9 @@ Personne B : disponibilité (R2) et assemblage de la route `POST /devis`.
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 13h | 1 | Création de la classe `Disponibilite` : une requête SQL de comptage des conflits sur `reservation` (statut `CONFIRMEE`), paramètres liés, paramètre optionnel « réservation à ignorer » (R2) |   | Ylang 14 → 16 janv : occupé ; 13 → 15 : occupé ; 12 → 16 : occupé ; 16 → 18 : accepté | |
-| 2 | 18/12 13h | 1 | Prise en compte des fermetures de la table `fermeture` avec les mêmes bornes (début inclus, fin exclue) |   | Vanille 2 → 4 mars : occupé ; 27 fév → 1er mars : accepté ; 8 → 10 mars : accepté | |
-| 3 | 18/12 13h | 1 | Route `POST /devis` : appel du validateur puis de la disponibilité, affichage des refus ou « demande acceptable » |   | Test navigateur et `curl` ; `php tests/niveau1.php` | |
+| 1 | 18/12 13h | 1 | Création de la classe `Disponibilite` : une requête SQL de comptage des conflits sur `reservation` (statut `CONFIRMEE`), paramètres liés, paramètre optionnel « réservation à ignorer » (R2) |  8bb9bac | Ylang 14 → 16 janv : occupé ; 13 → 15 : occupé ; 12 → 16 : occupé ; 16 → 18 : accepté | |
+| 2 | 18/12 13h | 1 | Prise en compte des fermetures de la table `fermeture` avec les mêmes bornes (début inclus, fin exclue) | 8bb9bac  | Vanille 2 → 4 mars : occupé ; 27 fév → 1er mars : accepté ; 8 → 10 mars : accepté | |
+| 3 | 18/12 13h | 1 | Route `POST /devis` : appel du validateur puis de la disponibilité, affichage des refus ou « demande acceptable » | 8bb9bac  | Test navigateur et `curl` ; `php tests/niveau1.php` | |
 | 4 | | | | | | |
 
 ## Relectures croisées
