@@ -28,7 +28,13 @@ Personne A. Niveau 1 : validation de la demande (R1, R3, R4). Niveau 2 : saisons
 | 7 | 18/12 14h 16 | 2 | Création de la classe `Devis` : assemblage nuits, sous-total, remise, net, taxe, total, acompte | 5f40e3e  | Exemples A, B, C, D, D2, E, F, G et H du sujet | |
 | 8 | 18/12 14h 16 | 2 | Route `POST /devis` complétée : refus du séjour minimal et de l'indisponibilité affichés ensemble, devis détaillé nuit par nuit | 5f40e3e  | `curl` et navigateur : A, B, D, E, G (date du jour 2027-02-26), H et les trois cas de séjour minimal | |
 | 9 | 18/12 14h 26 | 2 | Mise à jour de `NOTES.md` et des journaux pour le niveau 2 (classes, cas limites, questions 3 et 4) | e4bf923  | Relecture des réponses par rapport aux exemples C, E et F | |
-| 10 | | | | | | |
+| 10 | 18/12 | 3 | Table de décision de l'annulation dans `NOTES.md` : 4 paliers, valeurs frontières, règle de la nuit d'arrivée (R13, R14) |   | 14, 13, 7, 6, 2, 1, 0 jours hors haute saison ; 28, 27, 14, 13, 4, 3, 0 en haute saison | |
+| 11 | 18/12 | 3 | Création de la classe `Annulation` : `pourcentage()` (0, 30, 70 ou 100 %, seuils doublés en haute saison) et `calculer()` (pénalité arrondie, remboursement, reste dû) (R13, R14) |   | 18 valeurs frontières ; Rakoto 14, 7 et 5 jours ; haute saison 28, 13, 4 et 3 jours ; arrondi 30 % de 1005 = 302 ; arrivée dépassée | |
+| 12 | 18/12 | 3 | `Annulation::annuler()` : refus (inconnue, déjà annulée, départ atteint), saison de la nuit d'arrivée, mise à jour logique sans DELETE |   | Rakoto 27/12, 03/01, 05/01 ; Vanille haute saison aux 4 dates ; déjà annulée ; départ 14/01 ; pendant le séjour 12/01 : 100 % | |
+| 13 | 18/12 | 3 | Route `POST /annuler/@id` : affiche la pénalité, le remboursement et le reste dû, ou le refus |   | `curl` et navigateur : Rakoto 03/01 → 136 800 / 200 / 0 ; déjà annulée ; identifiant 999 | |
+| 14 | 18/12 | 3 | Captures d'écran (devis, refus, réservation, annulation) dans `captures/` |   |   | |
+| 15 | 18/12 | 3 | Mise à jour de `NOTES.md` et des journaux pour le niveau 3 (architecture, cas limites 21 à 31, questions 5 à 7) |   | Relecture des réponses par rapport aux jeux d'essai de Rakoto et de la haute saison | |
+| 16 | | | | | | |
 
 ## Relectures croisées
 

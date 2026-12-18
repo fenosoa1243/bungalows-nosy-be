@@ -23,11 +23,14 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 1 (tableau de chevauchement, questions 1 et 2, cas limites) | Modifiée |   | Tableau du sujet : 4 cas sur 4 |   |
 | 4 | 14h | Claude (Anthropic), Claude Sonnet 5.5 | Rédaction d'un prompt unique pour le niveau 2, découpé en 12 commits avec résumé et description de chaque commit | Gardée |   | Relecture du prompt par rapport aux exigences R5 à R12 et aux jeux d'essai A à H |   |
 | 5 | 14h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 2 (classes, cas limites, questions 3 et 4) | Modifiée |   |   |   |
-| 6 | | | | | | | |
+| 6 | | Claude (Anthropic), Claude Sonnet 5.5 | Code du niveau 3 côté annulation : classe `Annulation` (paliers, pénalité, annulation logique) et route `POST /annuler/@id` |   |   | `php tests/niveau3.php` : 127 tests OK (Rakoto, haute saison, refus) ; `curl` sur la route |   |
+| 7 | | Claude (Anthropic), Claude Sonnet 5.5 | Table de décision de l'annulation, cas limites 21 à 31 et réponses aux questions 5 à 7 dans `NOTES.md` |   |   |   |   |
+| 8 | | Claude (Anthropic), Claude Sonnet 5.5 | Guide de test (commandes `curl`, checklist navigateur, liste des captures) et lignes des journaux du niveau 3 |   |   |   |   |
+| 9 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :  
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : le code de `Reservation` fermait la transaction avec `PDO::inTransaction()`, qui renvoie toujours false après `exec('BEGIN IMMEDIATE')` en SQLite ; le ROLLBACK n'avait donc jamais lieu et les réservations suivantes étaient refusées à tort. Repéré par les tests de `tests/niveau3.php`, corrigé avec un indicateur `$debutee` et un ROLLBACK dans le `finally`.  
 2. Une chose comprise grâce à elle :  
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :  
 
