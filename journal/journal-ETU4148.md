@@ -29,12 +29,12 @@ Personne B. Niveau 1 : disponibilité (R2) et assemblage de la route `POST /devi
 | 8 | 18/12 14h05 | 2 | Création de la classe `Acompte` : 30 % du net arrondi au millier supérieur, plafonné au net, net entier si l'arrivée est dans moins de 7 jours (R12) |  6535aeb | Exemples A à H ; arrivée dans exactement 7 jours et dans 6 jours ; exemple G (net entier) | |
 | 9 | 18/12 14h26 | 2 | Jeux d'essai complets du niveau 2 dans `tests/niveau2.php` (devis A à H, séjour minimal, cas limites) | e4bf923  | `php tests/niveau2.php` : tous les tests passent | |
 | 10 | 18/12 14h26 | 2 | Mise à jour de `NOTES.md` et des journaux pour le niveau 2 (classes, cas limites, questions 3 et 4) | e4bf923  | Relecture des réponses par rapport aux exemples C, E et F | |
-| 11 | 18/12 | 3 | Création de la classe `Reservation` : `enregistrer()` avec revalidation côté serveur, `BEGIN IMMEDIATE`, disponibilité, devis, insertion (acompte = versé), COMMIT, ROLLBACK dans le `finally` (R15, R9) |   | Vanille 4 → 7 fév : net 612 000, taxe 12 000, verse 184 000 ; refus capacité, indisponibilité et séjour minimal sans insertion ; double demande refusée ; net falsifié ignoré | |
-| 12 | 18/12 | 3 | Route `POST /reserver` : confirmation (numéro, net, taxe, acompte versé) ou refus, aucun montant lu dans le formulaire |   | `curl` et navigateur : acceptée, même demande refusée (occupé), net et acompte falsifiés ignorés, refus de capacité | |
-| 13 | 18/12 | 3 | Script `concurrence.php` : deux connexions SQLite, double réservation sans verrou puis refus avec `BEGIN IMMEDIATE` |   | Ylang 10 → 12 avril 2027 : partie (a) 2 réservations ; partie (b) « Le système est occupé » puis « déjà réservé », 1 réservation | |
-| 14 | 18/12 | 3 | Jeux d'essai complets du niveau 3 dans `tests/niveau3.php` (annulations, refus, recréation, fidélité R9, transaction fermée) |   | `php tests/niveau3.php` : 127 tests OK, 0 ECHEC | Bogue : `inTransaction()` ne voit pas un `BEGIN` fait avec `exec()` |
-| 15 | 18/12 | 3 | Captures d'écran (devis, refus, réservation, annulation) dans `captures/` |   |   | |
-| 16 | 18/12 | 3 | Mise à jour de `NOTES.md` et des journaux pour le niveau 3 (architecture, cas limites, questions 5 à 7) |   | Relecture des réponses par rapport à `concurrence.php` et aux jeux d'essai | |
+| 11 | 18/12 | 15h44 | 3 | Création de la classe `Reservation` : `enregistrer()` avec revalidation côté serveur, `BEGIN IMMEDIATE`, disponibilité, devis, insertion (acompte = versé), COMMIT, ROLLBACK dans le `finally` (R15, R9) |  3b5edf2 | Vanille 4 → 7 fév : net 612 000, taxe 12 000, verse 184 000 ; refus capacité, indisponibilité et séjour minimal sans insertion ; double demande refusée ; net falsifié ignoré | |
+| 12 | 18/12 | 15h44 | 3 | Route `POST /reserver` : confirmation (numéro, net, taxe, acompte versé) ou refus, aucun montant lu dans le formulaire | 3b5edf2  | `curl` et navigateur : acceptée, même demande refusée (occupé), net et acompte falsifiés ignorés, refus de capacité | |
+| 13 | 18/12 |  | 3 | Script `concurrence.php` : deux connexions SQLite, double réservation sans verrou puis refus avec `BEGIN IMMEDIATE` |   | Ylang 10 → 12 avril 2027 : partie (a) 2 réservations ; partie (b) « Le système est occupé » puis « déjà réservé », 1 réservation | |
+| 14 | 18/12 | 15h55 | 3 | Jeux d'essai complets du niveau 3 dans `tests/niveau3.php` (annulations, refus, recréation, fidélité R9, transaction fermée) |   | `php tests/niveau3.php` : 127 tests OK, 0 ECHEC | Bogue : `inTransaction()` ne voit pas un `BEGIN` fait avec `exec()` |
+| 15 | 18/12 |  | 3 | Captures d'écran (devis, refus, réservation, annulation) dans `captures/` |   |   | |
+| 16 | 18/12 |  | 3 | Mise à jour de `NOTES.md` et des journaux pour le niveau 3 (architecture, cas limites, questions 5 à 7) |   | Relecture des réponses par rapport à `concurrence.php` et aux jeux d'essai | |
 | 17 | | | | | | |
 
 ## Relectures croisées
@@ -53,4 +53,4 @@ Personne B. Niveau 1 : disponibilité (R2) et assemblage de la route `POST /devi
 |---|---|---|
 | 1 | `niveau-1` | 7b8e478  |
 | 2 | `niveau-2` | 6535aeb  |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | 3b5edf2  |

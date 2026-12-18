@@ -23,11 +23,11 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 1 (tableau de chevauchement, questions 1 et 2, cas limites) | Modifiée |   | Tableau du sujet : 4 cas sur 4 |   |
 | 4 | 14h | Claude (Anthropic), Claude Sonnet 5.5 | Rédaction d'un prompt unique pour le niveau 2, découpé en 12 commits avec résumé et description de chaque commit | Gardée |   | Relecture du prompt par rapport aux exigences R5 à R12 et aux jeux d'essai A à H |   |
 | 5 | 14h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 2 (classes, cas limites, questions 3 et 4) | Modifiée |   |   |   |
-| 6 | 15h| Claude (Anthropic), Claude Sonnet 5.5 | Code du niveau 3 côté réservation : classe `Reservation` (BEGIN IMMEDIATE, COMMIT, ROLLBACK) et route `POST /reserver` |   |   | `php tests/niveau3.php` : 127 tests OK ; `curl` sur la route |   |
-| 7 | 15h| Claude (Anthropic), Claude Sonnet 5.5 | Script `concurrence.php` (deux connexions SQLite) et jeux d'essai complets `tests/niveau3.php` |   |   | `php concurrence.php` : parties (a) et (b) OK ; transaction toujours fermée |   |
-| 8 | 15h| Claude (Anthropic), Claude Sonnet 5.5 | Correction du bogue de transaction : `inTransaction()` remplacé par un indicateur `$debutee` et un ROLLBACK dans le `finally` |   |   | Les tests de refus puis de réservation acceptée passent |   |
-| 9 | 15h| Claude (Anthropic), Claude Sonnet 5.5 | Architecture niveau 3, cas limites 21 à 31 et réponses aux questions 5 à 7 dans `NOTES.md`, lignes des journaux |   |   |   |   |
-| 10 | 15h| | | | | | |
+| 6 | | Claude (Anthropic), Claude Sonnet 5.5 | Code du niveau 3 côté réservation : classe `Reservation` (BEGIN IMMEDIATE, COMMIT, ROLLBACK) et route `POST /reserver` |   |   | `php tests/niveau3.php` : 127 tests OK ; `curl` sur la route |   |
+| 7 | | Claude (Anthropic), Claude Sonnet 5.5 | Script `concurrence.php` (deux connexions SQLite) et jeux d'essai complets `tests/niveau3.php` |   |   | `php concurrence.php` : parties (a) et (b) OK ; transaction toujours fermée |   |
+| 8 | | Claude (Anthropic), Claude Sonnet 5.5 | Correction du bogue de transaction : `inTransaction()` remplacé par un indicateur `$debutee` et un ROLLBACK dans le `finally` |   |   | Les tests de refus puis de réservation acceptée passent |   |
+| 9 | | Claude (Anthropic), Claude Sonnet 5.5 | Architecture niveau 3, cas limites 21 à 31 et réponses aux questions 5 à 7 dans `NOTES.md`, lignes des journaux |   |   |   |   |
+| 10 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
@@ -37,5 +37,5 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Déclaration
 
-- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [x] Je peux expliquer l'ensemble du code livré.
+- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [ ] Je peux expliquer l'ensemble du code livré.
