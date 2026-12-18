@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RANOTRONARISON Rolph
+**Numéro étudiant :** ETU4148
+**Binôme avec :** RAININORO Nirina Fenosoa (ETU4301)
 
 ## Règle
 
@@ -18,16 +18,16 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Analyse du sujet et de l'architecture du TP, explication des sections 1 à 7 et de la répartition de `NOTES.md` | Gardée |   | Relecture du sujet `tp-etudiant.md` |   |
+| 2 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Rédaction d'un prompt détaillé pour générer le code du niveau 1 | Gardée |   | Relecture du prompt par rapport aux exigences R1 à R4 |   |
+| 3 | 13h | Claude (Anthropic), Claude Sonnet 5.5 | Aide à la rédaction de `NOTES.md` et des journaux du niveau 1 (tableau de chevauchement, questions 1 et 2, cas limites) | Modifiée |   | Tableau du sujet : 4 cas sur 4 |   |
+| 4 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :  
+2. Une chose comprise grâce à elle :  
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :  
 
 ## Déclaration
 

@@ -15,12 +15,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
+Personne A : validation de la demande (R1, R3, R4).
+
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 13h | 1 | Création de la classe `Validateur` : dates réelles, arrivée pas dans le passé, départ après l'arrivée (R1) |   | Vanille 30 fév → 4 mars (curl) : refus date invalide, seul refus ; Vanille 10 → 10 fév : refus ; Ylang 10 → 12 déc 2026 : refus (passé) | |
+| 2 | 18/12 13h | 1 | Contrôle de capacité (R3), durée maximale de 30 nuits et au moins un adulte (R4) |   | Ylang 2/1 : refus ; Vanille 2/4 : accepté ; Vanille 2/5 : refus ; Vanille 0/1 : refus adulte ; Vanille 10 fév → 13 mars : refus 30 nuits | |
+| 3 | 18/12 13h | 1 | Complétion de `NOTES.md` (tableau de chevauchement, questions 1 et 2, cas limites) |   | Tableau du sujet : 4 cas sur 4 | |
+| 4 | | | | | | |
 
 ## Relectures croisées
 
@@ -28,7 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 |   |   | |
 | 2 | | | |
 | 3 | | | |
 
@@ -36,6 +38,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` |   |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |

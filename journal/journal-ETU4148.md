@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RANOTRONARISON Rolph
+**Numéro étudiant :** ETU4148
+**Binôme avec :** RAININORO Nirina Fenosoa (ETU4301)
 
 ## Mode d'emploi
 
@@ -15,12 +15,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 ## Journal
 
+Personne B : disponibilité (R2) et assemblage de la route `POST /devis`.
+
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 13h | 1 | Création de la classe `Disponibilite` : une requête SQL de comptage des conflits sur `reservation` (statut `CONFIRMEE`), paramètres liés, paramètre optionnel « réservation à ignorer » (R2) |   | Ylang 14 → 16 janv : occupé ; 13 → 15 : occupé ; 12 → 16 : occupé ; 16 → 18 : accepté | |
+| 2 | 18/12 13h | 1 | Prise en compte des fermetures de la table `fermeture` avec les mêmes bornes (début inclus, fin exclue) |   | Vanille 2 → 4 mars : occupé ; 27 fév → 1er mars : accepté ; 8 → 10 mars : accepté | |
+| 3 | 18/12 13h | 1 | Route `POST /devis` : appel du validateur puis de la disponibilité, affichage des refus ou « demande acceptable » |   | Test navigateur et `curl` ; `php tests/niveau1.php` | |
+| 4 | | | | | | |
 
 ## Relectures croisées
 
@@ -28,7 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 |   |   | |
 | 2 | | | |
 | 3 | | | |
 
@@ -36,6 +38,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` |   |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
