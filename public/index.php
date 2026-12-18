@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
+use Bungalows\Validateur;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,8 +54,25 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+/** Niveau 1 : contrôle de la demande (Validateur, partie A) puis disponibilité (Disponibilite, partie B). */
+Flight::route('POST /devis', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    $erreurs = (new Validateur($db))->controler($saisie, $jour);
+    if ($erreurs === []) { // la disponibilité n'est contrôlée que si la demande est valide
+        $erreurs = (new Disponibilite($db))->refus($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart']);
+    }
+
+    page([
+        'saisie' => $saisie,
+        'resultat' => $erreurs === [] ? null : ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable : bungalow disponible et séjour conforme.'] : null,
+    ]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
