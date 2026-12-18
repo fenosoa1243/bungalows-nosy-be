@@ -43,9 +43,9 @@ Personne B. Niveau 1 : disponibilité (R2) et assemblage de la route `POST /devi
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 |   |   | |
-| 2 |   |   |   |
-| 3 | | | |
+| 1 | 7415873 | `Disponibilite` : bornes strictes correctes (une arrivée le jour d'un départ est acceptée), une seule requête avec paramètres liés, fermetures traitées comme les réservations. À commenter : `$ignorer` vaut 0 quand il est absent, car les identifiants commencent à 1. |   |
+| 2 | e4bf923 | `Remises`, `Taxe` et `Acompte` : tout est en entiers (`intdiv`, aucun float) ; l'arrondi au millier supérieur de l'acompte et le plafond à 7 nuits de la taxe sont corrects ; le courriel est comparé avec `LOWER(TRIM())`. |   |
+| 3 | 3b5edf2 | `Reservation::enregistrer` : `BEGIN IMMEDIATE` avant la vérification de disponibilité, ROLLBACK dans le `finally`, montants recalculés côté serveur et jamais lus dans le formulaire. |   |
 
 ## Étiquettes de fin de niveau posées par moi
 
