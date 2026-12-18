@@ -28,13 +28,12 @@ Personne A. Niveau 1 : validation de la demande (R1, R3, R4). Niveau 2 : saisons
 | 7 | 18/12 14h 16 | 2 | Création de la classe `Devis` : assemblage nuits, sous-total, remise, net, taxe, total, acompte | 5f40e3e  | Exemples A, B, C, D, D2, E, F, G et H du sujet | |
 | 8 | 18/12 14h 16 | 2 | Route `POST /devis` complétée : refus du séjour minimal et de l'indisponibilité affichés ensemble, devis détaillé nuit par nuit | 5f40e3e  | `curl` et navigateur : A, B, D, E, G (date du jour 2027-02-26), H et les trois cas de séjour minimal | |
 | 9 | 18/12 14h 26 | 2 | Mise à jour de `NOTES.md` et des journaux pour le niveau 2 (classes, cas limites, questions 3 et 4) | e4bf923  | Relecture des réponses par rapport aux exemples C, E et F | |
-| 10 | 18/12 | 3 | Table de décision de l'annulation dans `NOTES.md` : 4 paliers, valeurs frontières, règle de la nuit d'arrivée (R13, R14) |   | 14, 13, 7, 6, 2, 1, 0 jours hors haute saison ; 28, 27, 14, 13, 4, 3, 0 en haute saison | |
-| 11 | 18/12 | 3 | Création de la classe `Annulation` : `pourcentage()` (0, 30, 70 ou 100 %, seuils doublés en haute saison) et `calculer()` (pénalité arrondie, remboursement, reste dû) (R13, R14) |   | 18 valeurs frontières ; Rakoto 14, 7 et 5 jours ; haute saison 28, 13, 4 et 3 jours ; arrondi 30 % de 1005 = 302 ; arrivée dépassée | |
-| 12 | 18/12 | 3 | `Annulation::annuler()` : refus (inconnue, déjà annulée, départ atteint), saison de la nuit d'arrivée, mise à jour logique sans DELETE |   | Rakoto 27/12, 03/01, 05/01 ; Vanille haute saison aux 4 dates ; déjà annulée ; départ 14/01 ; pendant le séjour 12/01 : 100 % | |
-| 13 | 18/12 | 3 | Route `POST /annuler/@id` : affiche la pénalité, le remboursement et le reste dû, ou le refus |   | `curl` et navigateur : Rakoto 03/01 → 136 800 / 200 / 0 ; déjà annulée ; identifiant 999 | |
-| 14 | 18/12 | 3 | Captures d'écran (devis, refus, réservation, annulation) dans `captures/` |   |   | |
-| 15 | 18/12 | 3 | Mise à jour de `NOTES.md` et des journaux pour le niveau 3 (architecture, cas limites 21 à 31, questions 5 à 7) |   | Relecture des réponses par rapport aux jeux d'essai de Rakoto et de la haute saison | |
-| 16 | | | | | | |
+| 10 | 18/12 15h 39 | 3 | Table de décision de l'annulation dans `NOTES.md` : 4 paliers, valeurs frontières, règle de la nuit d'arrivée (R13, R14) | b1b2c40  | 14, 13, 7, 6, 2, 1, 0 jours hors haute saison ; 28, 27, 14, 13, 4, 3, 0 en haute saison | |
+| 11 | 18/12 15h 46 | 3 | Création de la classe `Annulation` : `pourcentage()` (0, 30, 70 ou 100 %, seuils doublés en haute saison) et `calculer()` (pénalité arrondie, remboursement, reste dû) (R13, R14) | 41fb9be  | 18 valeurs frontières ; Rakoto 14, 7 et 5 jours ; haute saison 28, 13, 4 et 3 jours ; arrondi 30 % de 1005 = 302 ; arrivée dépassée | |
+| 12 | 18/12 15h 46 | 3 | `Annulation::annuler()` : refus (inconnue, déjà annulée, départ atteint), saison de la nuit d'arrivée, mise à jour logique sans DELETE |  41fb9be | Rakoto 27/12, 03/01, 05/01 ; Vanille haute saison aux 4 dates ; déjà annulée ; départ 14/01 ; pendant le séjour 12/01 : 100 % | |
+| 13 | 18/12 15h 46 | 3 | Route `POST /annuler/@id` : affiche la pénalité, le remboursement et le reste dû, ou le refus | 41fb9be  | `curl` et navigateur : Rakoto 03/01 → 136 800 / 200 / 0 ; déjà annulée ; identifiant 999 | |
+| 14 | 18/12 15h 52 |	3	|	Captures d'écran (devis, refus, réservation, annulation) dans `captures/`	|	9968c58	|			|	|
+|	15	|	18/12 15h 52	|	3	|	Mise à jour de `NOTES.md` et des journaux pour le niveau   3 (table de décision, cas limites, questions 5 à 7, lignes des journaux)	|	9968c58	|			|	|
 
 ## Relectures croisées
 
@@ -42,9 +41,9 @@ Personne A. Niveau 1 : validation de la demande (R1, R3, R4). Niveau 2 : saisons
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 |   |   | |
-| 2 |   |   |   |
-| 3 | | | |
+| 1 | 7415873 | `Disponibilite` : bornes strictes correctes (une arrivée le jour d'un départ est acceptée), une seule requête avec paramètres liés, fermetures traitées comme les réservations. À commenter : `$ignorer` vaut 0 quand il est absent, car les identifiants commencent à 1. |   |
+| 2 | e4bf923 | `Remises`, `Taxe` et `Acompte` : tout est en entiers (`intdiv`, aucun float) ; l'arrondi au millier supérieur de l'acompte et le plafond à 7 nuits de la taxe sont corrects ; le courriel est comparé avec `LOWER(TRIM())`. |   |
+| 3 | 9968c58 | `Reservation::enregistrer` : `BEGIN IMMEDIATE` avant la vérification de disponibilité, ROLLBACK dans le `finally`, montants recalculés côté serveur et jamais lus dans le formulaire. |   |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -52,4 +51,4 @@ Personne A. Niveau 1 : validation de la demande (R1, R3, R4). Niveau 2 : saisons
 |---|---|---|
 | 1 | `niveau-1` | 7b8e478  |
 | 2 | `niveau-2` | e4bf923  |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | 9968c58 |
