@@ -4,10 +4,12 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Disponibilite;
-use Bungalows\Validateur;
 use Bungalows\Examen;
+use Bungalows\Reservation;
+use Bungalows\Validateur;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -53,6 +55,12 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
+/** Montant en ariary pour un message, par exemple « 136 800 Ar ». */
+function ariary(int $montant): string
+{
+    return number_format($montant, 0, ',', "\u{202F}") . ' Ar';
+}
+
 Flight::route('GET /', fn () => page());
 
 /** Niveau 1 : contrôle de la demande (Validateur, partie A) puis disponibilité (Disponibilite, partie B). */
@@ -80,8 +88,29 @@ Flight::route('POST /devis', function () {
     page(['saisie' => $saisie, 'resultat' => Examen::pourLaPage($examen)]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+/** Niveau 3 (B) : réservation sûre. Aucun montant n'est lu dans le formulaire : tout est recalculé par Reservation::enregistrer. */
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $reservation = Reservation::enregistrer(Base::ouvrir(), $saisie, jourDuFormulaire());
+    if (!$reservation['ok']) {
+        page(['saisie' => $saisie, 'resultat' => ['erreurs' => $reservation['erreurs'], 'lignes' => [], 'detail' => [], 'reservable' => false]]);
+        return;
+    }
+    $devis = $reservation['devis'];
+    page(['message' => ['type' => 'ok', 'texte' => "Réservation n° {$reservation['id']} confirmée. Net : " . ariary($devis['net'])
+        . ' ; taxe à payer sur place : ' . ariary($devis['taxe']) . ' ; acompte versé : ' . ariary($devis['acompte']) . '.']]);
+});
+
+/** Niveau 3 (A) : annulation logique. La « date du jour » du formulaire est la date d'annulation. */
+Flight::route('POST /annuler/@id', function (string $id) {
+    $annulation = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+    if (!$annulation['ok']) {
+        page(['message' => ['type' => 'erreur', 'texte' => implode(' ', $annulation['erreurs'])]]);
+        return;
+    }
+    $r = $annulation['resultat'];
+    page(['message' => ['type' => 'ok', 'texte' => "Réservation n° $id annulée (pénalité de {$r['pourcentage']} %). Pénalité : " . ariary($r['penalite'])
+        . ' ; remboursement : ' . ariary($r['remboursement']) . ' ; reste dû : ' . ariary($r['resteDu']) . '.']]);
+});
 
 Flight::start();
