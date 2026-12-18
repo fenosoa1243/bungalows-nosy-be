@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\Validateur;
+use Bungalows\Examen;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -55,21 +56,28 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 /** Niveau 1 : contrôle de la demande (Validateur, partie A) puis disponibilité (Disponibilite, partie B). */
+// Flight::route('POST /devis', function () {
+//     $saisie = demande();
+//     $jour = jourDuFormulaire();
+//     $db = Base::ouvrir();
+
+//     $erreurs = (new Validateur($db))->controler($saisie, $jour);
+//     if ($erreurs === []) { // la disponibilité n'est contrôlée que si la demande est valide
+//         $erreurs = (new Disponibilite($db))->refus($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart']);
+//     }
+
+//     page([
+//         'saisie' => $saisie,
+//         'resultat' => $erreurs === [] ? null : ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+//         'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable : bungalow disponible et séjour conforme.'] : null,
+//     ]);
+// });
+
+/** Niveau 2 : contrôles (niveau 1, séjour minimal, disponibilité) puis devis détaillé. Voir src/Examen.php. */
 Flight::route('POST /devis', function () {
     $saisie = demande();
-    $jour = jourDuFormulaire();
-    $db = Base::ouvrir();
-
-    $erreurs = (new Validateur($db))->controler($saisie, $jour);
-    if ($erreurs === []) { // la disponibilité n'est contrôlée que si la demande est valide
-        $erreurs = (new Disponibilite($db))->refus($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart']);
-    }
-
-    page([
-        'saisie' => $saisie,
-        'resultat' => $erreurs === [] ? null : ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
-        'message' => $erreurs === [] ? ['type' => 'ok', 'texte' => 'Demande acceptable : bungalow disponible et séjour conforme.'] : null,
-    ]);
+    $examen = Examen::de(Base::ouvrir(), $saisie, jourDuFormulaire());
+    page(['saisie' => $saisie, 'resultat' => Examen::pourLaPage($examen)]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
