@@ -19,9 +19,9 @@ Personne A : validation de la demande (R1, R3, R4).
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 13h | 1 | Création de la classe `Validateur` : dates réelles, arrivée pas dans le passé, départ après l'arrivée (R1) |   | Vanille 30 fév → 4 mars (curl) : refus date invalide, seul refus ; Vanille 10 → 10 fév : refus ; Ylang 10 → 12 déc 2026 : refus (passé) | |
-| 2 | 18/12 13h | 1 | Contrôle de capacité (R3), durée maximale de 30 nuits et au moins un adulte (R4) |   | Ylang 2/1 : refus ; Vanille 2/4 : accepté ; Vanille 2/5 : refus ; Vanille 0/1 : refus adulte ; Vanille 10 fév → 13 mars : refus 30 nuits | |
-| 3 | 18/12 13h | 1 | Complétion de `NOTES.md` (tableau de chevauchement, questions 1 et 2, cas limites) |   | Tableau du sujet : 4 cas sur 4 | |
+| 1 | 18/12 13h | 1 | Création de la classe `Validateur` : dates réelles, arrivée pas dans le passé, départ après l'arrivée (R1) | 7415873  | Vanille 30 fév → 4 mars (curl) : refus date invalide, seul refus ; Vanille 10 → 10 fév : refus ; Ylang 10 → 12 déc 2026 : refus (passé) | |
+| 2 | 18/12 13h | 1 | Contrôle de capacité (R3), durée maximale de 30 nuits et au moins un adulte (R4) | 7415873  | Ylang 2/1 : refus ; Vanille 2/4 : accepté ; Vanille 2/5 : refus ; Vanille 0/1 : refus adulte ; Vanille 10 fév → 13 mars : refus 30 nuits | |
+| 3 | 18/12 13h | 1 | Complétion de `NOTES.md` (tableau de chevauchement, questions 1 et 2, cas limites) |  7415873 | Tableau du sujet : 4 cas sur 4 | |
 | 4 | | | | | | |
 
 ## Relectures croisées
@@ -38,6 +38,6 @@ Personne A : validation de la demande (R1, R3, R4).
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` |   |
+| 1 | `niveau-1` | 7b8e478  |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |

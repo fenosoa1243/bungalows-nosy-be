@@ -38,6 +38,6 @@ Personne B : disponibilité (R2) et assemblage de la route `POST /devis`.
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` |   |
+| 1 | `niveau-1` | 7b8e478  |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
